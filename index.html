@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لرحمة من قلبي 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body,html{height:100vh;width:100vw;overflow:hidden;background:#1a0033;font-family:'Cairo',sans-serif;color:#fff;}
+        #login{position:fixed;inset:0;background:#1a0033;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;}
+        h2{font-size:2.8em;line-height:1.4;margin-bottom:30px;text-shadow:0 0 20px #ff6bce;}
+        input{font-size:24px;padding:18px;border-radius:50px;background:#333;color:#fff;width:80%;max-width:350px;text-align:center;margin:20px 0;box-shadow:0 10px 30px rgba(0,0,0,0.6);}
+        input::placeholder{color:#999;}
+        button{font-size:24px;padding:18px;border-radius:50px;background:#ff6bce;color:#fff;width:80%;max-width:350px;box-shadow:0 12px 35px rgba(255,107,206,0.6);cursor:pointer;}
+        .page{display:none;flex-direction:column;align-items:center;justify-content:flex-start;height:100vh;padding:40px 20px;overflow-y:auto;background:#1a0033;}
+        .page.active{display:flex;}
+        .message{font-size:1.8em;line-height:1.8;padding:30px;background:rgba(255,255,255,0.1);border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,0.5);max-width:95%;word-wrap:break-word;}
+        #nextBtn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ff6bce;color:#fff;padding:10px 50px;border-radius:50px;font-size:1.4em;cursor:pointer;box-shadow:0 15px 40px rgba(255,107,206,0.7);z-index:98;transition:0.4s;display:none;}
+        #nextBtn.active{display:block;}
+    </style>
+</head>
+<body>
+
+<!-- صفحة الباسوورد -->
+<div id="login">
+    <h2>الدخلي الباسوورد يا قمر 💕</h2>
+    <input type="password" id="p" placeholder="••••••••">
+    <button onclick="check()">𝓾𝓷𝓵𝓸𝓬𝓴</button>
+</div>
+
+<div id="pages">
+
+    <!-- الجزء الأول من الرسالة -->
+    <div class="page active">
+        <div class="message">
+            انا عمري ما حبيت حد زي ما حبيتك ولا كان في دماغي الحب ومكانش في حساباتي اني احب بصراحة بس أما شوفتك وعرفتك لقيت نفسي بحبك من غير ما أفكر مرة ولا اتنين اكتر حاجة مهمة في حياتي هي انتي مش فارق معايا حد في الدنيا غيرك وجودك كلامك نظرتك ليا بس هو ده اللي فارق معايا غير كدا مفيش حاجة في الدنيا تهمني ومستعد اخسر اي حاجة في الدنيا بس تبقي وتفضلي موجودة معايا انتي,
+        </div>
+        <button id="nextBtn" class="active" onclick="next()">Next ➜</button>
+    </div>
+
+    <!-- الجزء التاني من الرسالة -->
+    <div class="page">
+        <div class="message">
+            وحشني كل حاجة بينا و اتمني متزعليش مني على اي حاجة عملتها واتمني الأيام الجاية ترجع زي الأول وأحسن انا عاوز أصلح كل حاجة وحشة عملتها، وكل لحظة جمبك بتساوي الدنيا بالنسبة ليا انا بحبك وعمري ما حبيت قبلك ولا هيبقي في بعدك💗💗💗💗💗💗💗💗💗🔐
+        </div>
+        <button id="nextBtn" class="active" onclick="next()">Next ➜</button>
+    </div>
+
+    <!-- الجزء الثالث من الرسالة (الأخير بدون Next) -->
+    <div class="page">
+        <div class="message">
+            انا اسف ليك يا روح قلبي والله انا بحبك وانا اسف ليك ومش تنسي اللي ما بينا 💜
+        </div>
+    </div>
+
+</div>
+
+<button id="nextBtn" class="active" onclick="next()">Next ➜</button>
+
+<script>
+const pass = "212010";
+let cur = 0;
+const pages = document.querySelectorAll('.page');
+
+function check(){
+    if(document.getElementById('p').value === pass){
+        document.getElementById('login').style.display='none';
+        pages[0].classList.add('active');
+        document.getElementById('nextBtn').classList.add('active');
+    } else alert("الباسوورد غلط يا قلبي 💜");
+}
+
+function next(){
+    pages[cur].classList.remove('active');
+    cur++;
+    pages[cur].classList.add('active');
+    if(cur === pages.length - 1){
+        document.getElementById('nextBtn').classList.remove('active');
+    }
+}
+</script>
+</body>
+</html>
